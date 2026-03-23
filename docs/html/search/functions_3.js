@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['edge_0',['Edge',['../classEdge.html#ab976213419283ed754f42f57b195a288',1,'Edge']]]
+  ['deleteedge_0',['deleteEdge',['../class_vertex.html#a622503fe44ef12d5c39bd1043d47865c',1,'Vertex']]],
+  ['deletematrix_1',['deleteMatrix',['../_graph_8h.html#ad56527992afe31a371065e795da57d25',1,'deleteMatrix(int **m, int n):&#160;Graph.h'],['../_graph_8h.html#af077bc8682a1a1d97e30b08eb1131b19',1,'deleteMatrix(double **m, int n):&#160;Graph.h']]],
+  ['detectsection_2',['detectSection',['../class_c_s_v_parser.html#a6b9e72fc714f7b4ac94006f7215cebea',1,'CSVParser']]],
+  ['displaymenu_3',['displayMenu',['../class_menu.html#a7ceb2718cac4b01b62731e1bcf4283f1',1,'Menu']]]
 ];

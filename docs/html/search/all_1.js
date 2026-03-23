@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['conferencedata_2eh_0',['ConferenceData.h',['../ConferenceData_8h.html',1,'']]],
-  ['control_1',['Control',['../structControl.html',1,'Control'],['../structControl.html#aa730aeda4517f40bc48ba1e46ebded77',1,'Control::Control()']]]
+  ['bfsaugmentingpath_0',['bfsAugmentingPath',['../class_graph.html#afdce2070d79c4d2f36ce981e4b544afc',1,'Graph']]],
+  ['buildflownetwork_1',['buildFlowNetwork',['../class_assignment_solver.html#a6a3b4f37cebd8fbb213c7438530366af',1,'AssignmentSolver']]]
 ];

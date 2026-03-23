@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['vertexset_0',['vertexSet',['../classGraph.html#a26b3a6b9c61f02f5b2cd38ad4c6a4953',1,'Graph']]],
-  ['visited_1',['visited',['../classVertex.html#a187a2fe4ff50261cf3c15b8cda7dfc56',1,'Vertex']]]
+  ['title_0',['title',['../struct_submission.html#ae143f4081965aaa80af89fc3a1b5baa6',1,'Submission']]],
+  ['totalassignments_1',['totalAssignments',['../struct_assignment_result.html#acfd631756ed71ab5345490b929cd92f8',1,'AssignmentResult']]]
 ];

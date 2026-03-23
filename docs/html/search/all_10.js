@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['vertex_0',['Vertex',['../classVertex.html',1,'Vertex&lt; T &gt;'],['../classVertex.html#afcbdd4d4198b672356559cb8fa088408',1,'Vertex::Vertex()']]],
-  ['vertexset_1',['vertexSet',['../classGraph.html#a26b3a6b9c61f02f5b2cd38ad4c6a4953',1,'Graph']]],
-  ['visited_2',['visited',['../classVertex.html#a187a2fe4ff50261cf3c15b8cda7dfc56',1,'Vertex']]]
+  ['title_0',['title',['../struct_submission.html#ae143f4081965aaa80af89fc3a1b5baa6',1,'Submission']]],
+  ['totalassignments_1',['totalAssignments',['../struct_assignment_result.html#acfd631756ed71ab5345490b929cd92f8',1,'AssignmentResult']]],
+  ['trim_2',['trim',['../class_c_s_v_parser.html#a7d7ad16daa8341819141786d5e425481',1,'CSVParser']]]
 ];

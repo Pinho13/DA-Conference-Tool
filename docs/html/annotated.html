@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Conference Tool: Class List</title>
+<title>Conference Organization Tool: Class List</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -26,8 +26,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Conference Tool
+   <div id="projectname">Conference Organization Tool<span id="projectnumber">&#160;1.0</span>
    </div>
+   <div id="projectbrief">DA 2026 - Scientific Conference Review Assignment Tool using Max-Flow</div>
   </td>
  </tr>
  </tbody>
@@ -93,13 +94,21 @@ $(function(){initNavTree('annotated.html','',''); });
 <div class="contents">
 <div class="textblock">Here are the classes, structs, unions and interfaces with brief descriptions:</div><div class="directory">
 <table class="directory">
-<tr id="row_0_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="structControl.html" target="_self">Control</a></td><td class="desc"><a class="el" href="structControl.html" title="Control settings for assignment generation and risk analysis.">Control</a> settings for assignment generation and risk analysis </td></tr>
-<tr id="row_1_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="classEdge.html" target="_self">Edge</a></td><td class="desc"></td></tr>
-<tr id="row_2_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="classGraph.html" target="_self">Graph</a></td><td class="desc"></td></tr>
-<tr id="row_3_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="structParameters.html" target="_self">Parameters</a></td><td class="desc"><a class="el" href="structParameters.html" title="Parameters controlling the review assignment problem.">Parameters</a> controlling the review assignment problem </td></tr>
-<tr id="row_4_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="structReviewer.html" target="_self">Reviewer</a></td><td class="desc">Represents a reviewer for the conference </td></tr>
-<tr id="row_5_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="structSubmission.html" target="_self">Submission</a></td><td class="desc">Represents a paper submission in the conference </td></tr>
-<tr id="row_6_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="classVertex.html" target="_self">Vertex</a></td><td class="desc"></td></tr>
+<tr id="row_0_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_assignment.html" target="_self">Assignment</a></td><td class="desc">Represents a single review assignment (submission -&gt; reviewer) </td></tr>
+<tr id="row_1_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_assignment_result.html" target="_self">AssignmentResult</a></td><td class="desc">Aggregated result of the assignment solver </td></tr>
+<tr id="row_2_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_assignment_solver.html" target="_self">AssignmentSolver</a></td><td class="desc">Solves the conference review assignment problem using maximum flow </td></tr>
+<tr id="row_3_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_control.html" target="_self">Control</a></td><td class="desc"><a class="el" href="struct_control.html" title="Control settings for assignment generation and risk analysis.">Control</a> settings for assignment generation and risk analysis </td></tr>
+<tr id="row_4_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_c_s_v_parser.html" target="_self">CSVParser</a></td><td class="desc"></td></tr>
+<tr id="row_5_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_edge.html" target="_self">Edge</a></td><td class="desc"></td></tr>
+<tr id="row_6_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_graph.html" target="_self">Graph</a></td><td class="desc"></td></tr>
+<tr id="row_7_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_menu.html" target="_self">Menu</a></td><td class="desc">Interactive command-line menu for the Conference Review <a class="el" href="struct_assignment.html" title="Represents a single review assignment (submission -&gt; reviewer).">Assignment</a> Tool </td></tr>
+<tr id="row_8_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_missing_review.html" target="_self">MissingReview</a></td><td class="desc">Represents a submission that could not meet its minimum review requirement </td></tr>
+<tr id="row_9_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_mutable_priority_queue.html" target="_self">MutablePriorityQueue</a></td><td class="desc"></td></tr>
+<tr id="row_10_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_output_writer.html" target="_self">OutputWriter</a></td><td class="desc">Writes assignment results to output files and streams </td></tr>
+<tr id="row_11_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_parameters.html" target="_self">Parameters</a></td><td class="desc"><a class="el" href="struct_parameters.html" title="Parameters controlling the review assignment problem.">Parameters</a> controlling the review assignment problem </td></tr>
+<tr id="row_12_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_reviewer.html" target="_self">Reviewer</a></td><td class="desc">Represents a reviewer for the conference </td></tr>
+<tr id="row_13_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="struct_submission.html" target="_self">Submission</a></td><td class="desc">Represents a paper submission in the conference </td></tr>
+<tr id="row_14_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span class="icona"><span class="icon">C</span></span><a class="el" href="class_vertex.html" target="_self">Vertex</a></td><td class="desc"></td></tr>
 </table>
 </div><!-- directory -->
 </div><!-- contents -->

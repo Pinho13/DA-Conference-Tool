@@ -2,11 +2,43 @@
 
 #include <fstream>
 #include <sstream>
+#include <iostream>
 
 std::string CSVParser::trim(const std::string &s) {
     std::size_t start = s.find_first_not_of(" \t\r\n");
     std::size_t end = s.find_last_not_of(" \t\r\n");
     return (start == std::string::npos) ? "" : s.substr(start, end - start + 1);
+}
+
+/**
+ * @brief Strips surrounding double quotes from a string.
+ * @param s The input string.
+ * @return The string with leading/trailing quotes removed.
+ */
+static std::string stripQuotes(const std::string &s) {
+    if (s.size() >= 2 && s.front() == '"' && s.back() == '"') {
+        return s.substr(1, s.size() - 2);
+    }
+    return s;
+}
+
+/**
+ * @brief Removes inline comments (everything after '#') from a data line.
+ *
+ * Respects quoted strings so that '#' inside quotes is not treated as a comment.
+ *
+ * @param line The input line.
+ * @return The line with inline comments removed.
+ */
+static std::string stripInlineComment(const std::string &line) {
+    bool inQuotes = false;
+    for (std::size_t i = 0; i < line.size(); i++) {
+        if (line[i] == '"') inQuotes = !inQuotes;
+        if (line[i] == '#' && !inQuotes) {
+            return line.substr(0, i);
+        }
+    }
+    return line;
 }
 
 std::vector<std::string> CSVParser::splitCSVLine(const std::string &line) {
@@ -15,7 +47,9 @@ std::vector<std::string> CSVParser::splitCSVLine(const std::string &line) {
     std::string token;
 
     while (std::getline(ss, token, ',')) {
-        tokens.push_back(trim(token));
+        token = trim(token);
+        token = stripQuotes(token);
+        tokens.push_back(token);
     }
 
     return tokens;
@@ -90,32 +124,74 @@ void CSVParser::parseLine(const std::vector<std::string> &tokens, Section sectio
 bool CSVParser::parseFile(const std::string &filename, std::vector<Submission> &submissions,
                           std::vector<Reviewer> &reviewers, Parameters &params, Control &control)
 {
-    // Open File
     std::ifstream file(filename);
 
     if (!file.is_open()) {
-        // ERROR CANNOT OPEN FILE
+        std::cerr << "Error: Cannot open file '" << filename << "'." << std::endl;
         return false;
     }
-    //
 
     Section section = NONE;
     std::string line;
+    int lineNumber = 0;
 
     while (std::getline(file, line)) {
+        lineNumber++;
         line = trim(line);
-        if (line.empty() || line[0] == '#') {
+        if (line.empty()) continue;
+
+        // Lines starting with '#' are section headers or comments
+        if (line[0] == '#') {
             CSVParser::Section newSection = detectSection(line);
             section = (newSection == NONE) ? section : newSection;
             continue;
         }
 
-        std::vector<std::string> tokens = splitCSVLine(line);
-        parseLine(tokens, section, submissions, reviewers, params, control);
+        // Strip inline comments from data lines
+        line = stripInlineComment(line);
+        line = trim(line);
+        if (line.empty()) continue;
+
+        try {
+            std::vector<std::string> tokens = splitCSVLine(line);
+            parseLine(tokens, section, submissions, reviewers, params, control);
+        } catch (const std::exception &e) {
+            std::cerr << "Warning: Failed to parse line " << lineNumber
+                      << ": " << e.what() << std::endl;
+        }
     }
 
     file.close();
-    return true;
 
-    
+    // Validate: check for duplicate submission IDs
+    for (size_t i = 0; i < submissions.size(); i++) {
+        for (size_t j = i + 1; j < submissions.size(); j++) {
+            if (submissions[i].id == submissions[j].id) {
+                std::cerr << "Error: Duplicate submission ID " << submissions[i].id << std::endl;
+                return false;
+            }
+        }
+    }
+
+    // Validate: check for duplicate reviewer IDs
+    for (size_t i = 0; i < reviewers.size(); i++) {
+        for (size_t j = i + 1; j < reviewers.size(); j++) {
+            if (reviewers[i].id == reviewers[j].id) {
+                std::cerr << "Error: Duplicate reviewer ID " << reviewers[i].id << std::endl;
+                return false;
+            }
+        }
+    }
+
+    // Validate: check parameter values
+    if (params.minReviewsPerSubmission <= 0) {
+        std::cerr << "Error: MinReviewsPerSubmission must be positive." << std::endl;
+        return false;
+    }
+    if (params.maxReviewsPerReviewer <= 0) {
+        std::cerr << "Error: MaxReviewsPerReviewer must be positive." << std::endl;
+        return false;
+    }
+
+    return true;
 }

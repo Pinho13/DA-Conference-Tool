@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['maxreviewsperreviewer_0',['maxReviewsPerReviewer',['../structParameters.html#ae78183abd0f7689d650ab60b0194dd43',1,'Parameters']]],
-  ['minreviewspersubmission_1',['minReviewsPerSubmission',['../structParameters.html#a7a88a93ea0e7bb9aa1f2b44acff3776c',1,'Parameters']]]
+  ['lastresult_5f_0',['lastResult_',['../class_menu.html#a51376af8da909a25c92a850cbf4260c3',1,'Menu']]],
+  ['low_1',['low',['../class_vertex.html#a35d937c418952520cfa26b098e86b755',1,'Vertex']]]
 ];

@@ -1,0 +1,29 @@
+# Doxyfile for Scientific Conference Organization Tool
+# DA 2026 - Programming Project I
+
+PROJECT_NAME           = "Conference Organization Tool"
+PROJECT_NUMBER         = "1.0"
+PROJECT_BRIEF          = "DA 2026 - Scientific Conference Review Assignment Tool using Max-Flow"
+OUTPUT_DIRECTORY       = ../docs
+INPUT                  = include src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+HAVE_DOT               = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+GENERATE_TREEVIEW      = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO
+JAVADOC_AUTOBRIEF      = YES
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES

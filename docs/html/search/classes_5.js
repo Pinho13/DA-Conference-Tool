@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['submission_0',['Submission',['../structSubmission.html',1,'']]]
+  ['outputwriter_0',['OutputWriter',['../class_output_writer.html',1,'']]]
 ];

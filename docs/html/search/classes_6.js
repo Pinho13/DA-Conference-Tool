@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['vertex_0',['Vertex',['../classVertex.html',1,'']]]
+  ['parameters_0',['Parameters',['../struct_parameters.html',1,'']]]
 ];

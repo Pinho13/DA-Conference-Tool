@@ -13,6 +13,9 @@
 template <class T>
 class Edge;
 
+template <class T>
+class MutablePriorityQueue;
+
 #define INF std::numeric_limits<double>::max()
 
 /************************* Vertex  **************************/
@@ -105,25 +108,74 @@ template <class T>
 class Graph {
 public:
     ~Graph();
-    /*
-    * Auxiliary function to find a vertex with a given the content.
-    */
+
+    /**
+     * @brief Finds a vertex with a given content.
+     * @param in The content to search for.
+     * @return Pointer to the vertex if found, nullptr otherwise.
+     * @complexity O(V) where V is the number of vertices.
+     */
     Vertex<T> *findVertex(const T &in) const;
-    /*
-     *  Adds a vertex with a given content or info (in) to a graph (this).
-     *  Returns true if successful, and false if a vertex with that content already exists.
+
+    /**
+     * @brief Adds a vertex with a given content or info (in) to the graph.
+     * @param in The content of the new vertex.
+     * @return True if successful, false if a vertex with that content already exists.
+     * @complexity O(V) due to duplicate check via findVertex.
      */
     bool addVertex(const T &in);
     bool removeVertex(const T &in);
 
-    /*
-     * Adds an edge to a graph (this), given the contents of the source and
-     * destination vertices and the edge weight (w).
-     * Returns true if successful, and false if the source or destination vertex does not exist.
+    /**
+     * @brief Adds a directed edge to the graph.
+     * @param sourc Content of the source vertex.
+     * @param dest Content of the destination vertex.
+     * @param w Edge weight (used as capacity in flow networks).
+     * @return True if successful, false if source or destination vertex does not exist.
+     * @complexity O(V) due to findVertex calls.
      */
     bool addEdge(const T &sourc, const T &dest, double w);
     bool removeEdge(const T &source, const T &dest);
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
+
+    /**
+     * @brief Adds a directed edge with a reverse edge for flow network problems.
+     *
+     * Creates a forward edge with the given capacity and a reverse edge with
+     * capacity 0. Both edges are linked via their reverse pointers and have
+     * their flows initialized to 0.
+     *
+     * @param source Content of the source vertex.
+     * @param dest Content of the destination vertex.
+     * @param capacity The capacity of the forward edge (weight).
+     * @complexity O(V) due to findVertex calls.
+     */
+    void addFlowEdge(const T &source, const T &dest, double capacity);
+
+    /**
+     * @brief Runs the Edmonds-Karp algorithm (BFS-based Ford-Fulkerson) for maximum flow.
+     *
+     * Computes the maximum flow from the source vertex to the sink vertex using
+     * BFS to find augmenting paths in the residual graph. This guarantees
+     * polynomial time complexity.
+     *
+     * @param source Content of the source vertex.
+     * @param sink Content of the sink vertex.
+     * @return The value of the maximum flow.
+     * @complexity O(V * E^2) where V is the number of vertices and E is the number of edges.
+     */
+    double edmondsKarp(const T &source, const T &sink);
+
+    /**
+     * @brief Resets all edge flows in the graph to zero.
+     *
+     * Used to reinitialize the flow network before re-running max-flow,
+     * for example during risk analysis where multiple max-flow computations
+     * are needed on the same graph structure.
+     *
+     * @complexity O(V + E) where V is vertices and E is edges.
+     */
+    void resetFlows();
 
     int getNumVertex() const;
 
@@ -136,14 +188,24 @@ protected:
     double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
     int **pathMatrix = nullptr;   // path matrix for Floyd-Warshall
 
-    /*
-     * Finds the index of the vertex with a given content.
+    /**
+     * @brief Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-    /**
-    * Auxiliary function to set the "path" field to make a spanning tree.
-    */
 
+    /**
+     * @brief BFS to find an augmenting path in the residual graph.
+     *
+     * Searches for a path from source to sink where all edges have
+     * positive residual capacity (weight - flow > 0). Sets the path
+     * field on each visited vertex to enable backtracking.
+     *
+     * @param source Pointer to the source vertex.
+     * @param sink Pointer to the sink vertex.
+     * @return True if an augmenting path exists, false otherwise.
+     * @complexity O(V + E) for a single BFS traversal.
+     */
+    bool bfsAugmentingPath(Vertex<T> *source, Vertex<T> *sink);
 };
 
 void deleteMatrix(int **m, int n);
@@ -317,7 +379,7 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
 /********************** Edge  ****************************/
 
 template <class T>
-Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double w): orig(orig), dest(dest), weight(w) {}
+Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double w): dest(dest), weight(w), orig(orig) {}
 
 template <class T>
 Vertex<T> * Edge<T>::getDest() const {
@@ -495,6 +557,125 @@ template <class T>
 Graph<T>::~Graph() {
     deleteMatrix(distMatrix, vertexSet.size());
     deleteMatrix(pathMatrix, vertexSet.size());
+}
+
+/************************* Flow Network Methods **************************/
+
+/**
+ * @brief Creates a directed flow edge with its reverse edge.
+ * @complexity O(V) due to findVertex lookups.
+ */
+template <class T>
+void Graph<T>::addFlowEdge(const T &source, const T &dest, double capacity) {
+    auto v1 = findVertex(source);
+    auto v2 = findVertex(dest);
+    if (v1 == nullptr || v2 == nullptr) return;
+
+    auto forwardEdge = v1->addEdge(v2, capacity);
+    auto reverseEdge = v2->addEdge(v1, 0);
+    forwardEdge->setReverse(reverseEdge);
+    reverseEdge->setReverse(forwardEdge);
+    forwardEdge->setFlow(0);
+    reverseEdge->setFlow(0);
+}
+
+/**
+ * @brief BFS for augmenting path in the residual graph.
+ * @complexity O(V + E) per BFS call.
+ */
+template <class T>
+bool Graph<T>::bfsAugmentingPath(Vertex<T> *source, Vertex<T> *sink) {
+    for (auto v : vertexSet) {
+        v->setVisited(false);
+        v->setPath(nullptr);
+    }
+
+    source->setVisited(true);
+    std::queue<Vertex<T>*> q;
+    q.push(source);
+
+    while (!q.empty()) {
+        auto current = q.front();
+        q.pop();
+
+        for (auto edge : current->getAdj()) {
+            double residual = edge->getWeight() - edge->getFlow();
+            if (!edge->getDest()->isVisited() && residual > 0) {
+                edge->getDest()->setVisited(true);
+                edge->getDest()->setPath(edge);
+                if (edge->getDest() == sink) return true;
+                q.push(edge->getDest());
+            }
+        }
+    }
+
+    return false;
+}
+
+/**
+ * @brief Edmonds-Karp maximum flow algorithm.
+ *
+ * Uses BFS to find shortest augmenting paths, guaranteeing
+ * O(V * E^2) worst-case complexity. Initializes all flows
+ * to zero before computation.
+ *
+ * @complexity O(V * E^2) where V = |vertices|, E = |edges|.
+ */
+template <class T>
+double Graph<T>::edmondsKarp(const T &source, const T &sink) {
+    auto s = findVertex(source);
+    auto t = findVertex(sink);
+    if (s == nullptr || t == nullptr) return 0;
+
+    // Initialize all flows to 0
+    for (auto v : vertexSet) {
+        for (auto e : v->getAdj()) {
+            e->setFlow(0);
+        }
+    }
+
+    double maxFlow = 0;
+
+    // Repeatedly find augmenting paths via BFS
+    while (bfsAugmentingPath(s, t)) {
+        // Find bottleneck capacity along the path
+        double bottleneck = INF;
+        auto v = t;
+        while (v != s) {
+            auto e = v->getPath();
+            double residual = e->getWeight() - e->getFlow();
+            bottleneck = std::min(bottleneck, residual);
+            v = e->getOrig();
+        }
+
+        // Update flows along the augmenting path
+        v = t;
+        while (v != s) {
+            auto e = v->getPath();
+            e->setFlow(e->getFlow() + bottleneck);
+            if (e->getReverse() != nullptr) {
+                e->getReverse()->setFlow(e->getReverse()->getFlow() - bottleneck);
+            }
+            v = e->getOrig();
+        }
+
+        maxFlow += bottleneck;
+    }
+
+    return maxFlow;
+}
+
+/**
+ * @brief Resets all edge flows to zero.
+ * @complexity O(V + E).
+ */
+template <class T>
+void Graph<T>::resetFlows() {
+    for (auto v : vertexSet) {
+        for (auto e : v->getAdj()) {
+            e->setFlow(0);
+        }
+    }
 }
 
 #endif /* DA_TP_CLASSES_GRAPH */

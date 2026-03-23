@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Conference Tool: /home/pinho/Classes/DA/DA-Conference-Tool/code/src/main.cpp File Reference</title>
+<title>Conference Organization Tool: src/main.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -26,8 +26,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Conference Tool
+   <div id="projectname">Conference Organization Tool<span id="projectnumber">&#160;1.0</span>
    </div>
+   <div id="projectbrief">DA 2026 - Scientific Conference Review Assignment Tool using Max-Flow</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,126 @@ $(function(){initNavTree('main_8cpp.html','',''); });
   <div class="headertitle"><div class="title">main.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Entry point for the Scientific Conference Organization Tool.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="_c_s_v_parser_8h_source.html">parser/CSVParser.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_conference_data_8h_source.html">models/ConferenceData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_assignment_solver_8h_source.html">solver/AssignmentSolver.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_output_writer_8h_source.html">output/OutputWriter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_menu_8h_source.html">menu/Menu.h</a>&quot;</code><br />
+</div>
+<p><a href="main_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+<tr class="memdesc:a0ddf1224851353fc92bfbff6f499fa97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main entry point.  <br /></td></tr>
+<tr class="memitem:a292ec19322d5e6347c35d854b6d86da6" id="r_a292ec19322d5e6347c35d854b6d86da6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a292ec19322d5e6347c35d854b6d86da6">printUsage</a> (const std::string &amp;progName)</td></tr>
+<tr class="memdesc:a292ec19322d5e6347c35d854b6d86da6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints usage information.  <br /></td></tr>
+<tr class="memitem:af69b9c19ba7801236d32d342034b77d6" id="r_af69b9c19ba7801236d32d342034b77d6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af69b9c19ba7801236d32d342034b77d6">runBatchMode</a> (const std::string &amp;inputFile, const std::string &amp;outputFile)</td></tr>
+<tr class="memdesc:af69b9c19ba7801236d32d342034b77d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the tool in batch mode.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Entry point for the Scientific Conference Organization Tool. </p>
+<p>Supports two modes of operation:</p><ul>
+<li><b>Batch mode</b>: <span class="tt">./conferenceTool -b input.csv output.csv</span> Parses the input file, runs the assignment solver, and writes results to the output file. Errors are directed to stderr.</li>
+<li><b>Interactive mode</b>: <span class="tt">./conferenceTool</span> Launches a command-line menu for loading datasets, viewing data, running assignments, performing risk analysis, and exporting results.</li>
+</ul>
+<p>@complexity Batch mode: O(V * E^2) for assignment + O(R * V * E^2) with risk analysis. </p>
+
+<p class="definition">Definition in file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a0ddf1224851353fc92bfbff6f499fa97" name="a0ddf1224851353fc92bfbff6f499fa97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ddf1224851353fc92bfbff6f499fa97">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>[]&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Main entry point. </p>
+<p>Parses command-line arguments to determine mode of operation. No arguments: interactive menu mode. <span class="tt">-b input.csv output.csv</span>: batch mode. </p>
+
+<p class="definition">Definition at line <a class="el" href="main_8cpp_source.html#l00108">108</a> of file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a292ec19322d5e6347c35d854b6d86da6" name="a292ec19322d5e6347c35d854b6d86da6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a292ec19322d5e6347c35d854b6d86da6">&#9670;&#160;</a></span>printUsage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void printUsage </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>progName</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prints usage information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">progName</td><td>The program name (argv[0]). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="main_8cpp_source.html#l00095">95</a> of file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af69b9c19ba7801236d32d342034b77d6" name="af69b9c19ba7801236d32d342034b77d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af69b9c19ba7801236d32d342034b77d6">&#9670;&#160;</a></span>runBatchMode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int runBatchMode </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>inputFile</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>outputFile</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the tool in batch mode. </p>
+<p>Parses command-line arguments, loads the input CSV, runs the solver, and writes results to the output file. Returns non-zero on error.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inputFile</td><td>Path to the input CSV file. </td></tr>
+    <tr><td class="paramname">outputFile</td><td>Path to the output CSV file. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, 1 on error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="main_8cpp_source.html#l00036">36</a> of file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
@@ -104,7 +225,7 @@ $(function(){initNavTree('main_8cpp.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="dir_14807827589b339a04434892d1c1deae.html">src</a></li><li class="navelem"><a href="main_8cpp.html">main.cpp</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="main_8cpp.html">main.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
   </ul>
 </div>

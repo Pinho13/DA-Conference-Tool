@@ -1,0 +1,26 @@
+var class_menu =
+[
+    [ "Menu", "class_menu.html#ad466dd83355124a6ed958430450bfe94", null ],
+    [ "changeAssignmentMode", "class_menu.html#a820b4cd98f477b4b23ebc6e3031dfae6", null ],
+    [ "changeMaxReviews", "class_menu.html#a1e0a262b8b4eb88b0f87779c5025bc8f", null ],
+    [ "changeMinReviews", "class_menu.html#a416f23e017cada0ed62744eb106ccfa0", null ],
+    [ "changeRiskAnalysis", "class_menu.html#a3682208a278cb05c123e92e321fee29e", null ],
+    [ "displayMenu", "class_menu.html#a7ceb2718cac4b01b62731e1bcf4283f1", null ],
+    [ "ensureDataLoaded", "class_menu.html#adc38af03273e96b88dee3c3697e86530", null ],
+    [ "exportResults", "class_menu.html#a9a5877b4ecc81af52204f8e5b2de02e3", null ],
+    [ "loadDataset", "class_menu.html#ae4cb0fb1c9671691a1ba3a5dbc0a8a34", null ],
+    [ "run", "class_menu.html#a35656cd130e24d69383a5c9d0a73a38c", null ],
+    [ "runAssignment", "class_menu.html#a2456e9a928b38e4cf00df6e0cedebbf7", null ],
+    [ "showControl", "class_menu.html#a9f2982b5540ba899eab831f0bd3cfb71", null ],
+    [ "showParameters", "class_menu.html#a8d324eba2ae3491959d6d8957a4aa826", null ],
+    [ "showReviewers", "class_menu.html#a0874d7936d1e1b8cf8813bb8e740e0f3", null ],
+    [ "showSubmissions", "class_menu.html#aa706bad0bcb1bfc07c7c60e73927b6fd", null ],
+    [ "control_", "class_menu.html#a9c85bded355637305e17da08267280d8", null ],
+    [ "currentFile_", "class_menu.html#a2626676a3131973601ea44cecdacb7c5", null ],
+    [ "dataLoaded_", "class_menu.html#a9155a641196c1c3ab89936f8a14b7e14", null ],
+    [ "lastResult_", "class_menu.html#a51376af8da909a25c92a850cbf4260c3", null ],
+    [ "params_", "class_menu.html#aac9ea2c1168d4962d5e4373f74bf1175", null ],
+    [ "resultAvailable_", "class_menu.html#ad71c46f772bcba4803871988ee96cf44", null ],
+    [ "reviewers_", "class_menu.html#a2153474b368f21a175c071b33c9cdfab", null ],
+    [ "submissions_", "class_menu.html#a25e746168d78359848974ab9b784e207", null ]
+];

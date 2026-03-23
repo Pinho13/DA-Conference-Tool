@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "Conference Tool", "index.html", [
+  [ "Conference Organization Tool", "index.html", [
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -32,6 +32,8 @@ var NAVTREE =
         [ "All", "functions.html", null ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
+        [ "Enumerations", "functions_enum.html", null ],
+        [ "Enumerator", "functions_eval.html", null ],
         [ "Related Symbols", "functions_rela.html", null ]
       ] ]
     ] ],
@@ -48,7 +50,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"ConferenceData_8h.html"
+"_assignment_solver_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

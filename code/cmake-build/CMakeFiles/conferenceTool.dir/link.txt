@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/conferenceTool.dir/src/main.cpp.o CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.o CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o CMakeFiles/conferenceTool.dir/src/Menu.cpp.o -o conferenceTool
