@@ -3,10 +3,6 @@
 #include <algorithm>
 #include <iostream>
 
-/**
- * @brief Constructs the AssignmentSolver with references to parsed data.
- * @complexity O(1) — stores references only.
- */
 AssignmentSolver::AssignmentSolver(const std::vector<Submission> &submissions,
                                    const std::vector<Reviewer> &reviewers,
                                    const Parameters &params,
@@ -15,15 +11,6 @@ AssignmentSolver::AssignmentSolver(const std::vector<Submission> &submissions,
       params_(params), control_(control),
       sourceNode_(0), sinkNode_(0) {}
 
-/**
- * @brief Checks if a submission-reviewer pair can be matched under a given mode.
- *
- * Mode 0/1: Only primary submission domain vs primary reviewer expertise.
- * Mode 2: Primary + secondary submission domains vs primary reviewer expertise.
- * Mode 3: Primary + secondary of both submissions and reviewers.
- *
- * @complexity O(1) — at most 4 comparisons.
- */
 bool AssignmentSolver::canMatch(const Submission &sub, const Reviewer &rev,
                                  int mode, int &matchDomain) {
     // Collect submission domains to check (ordered by priority)
@@ -53,22 +40,6 @@ bool AssignmentSolver::canMatch(const Submission &sub, const Reviewer &rev,
     return false;
 }
 
-/**
- * @brief Builds the flow network for the review assignment problem.
- *
- * Network structure:
- *   - Node 0: Super Source
- *   - Nodes 1..S: Submission nodes (S = number of submissions)
- *   - Nodes S+1..S+R: Reviewer nodes (R = number of reviewers)
- *   - Node S+R+1: Super Sink
- *
- * Edges:
- *   - Source -> Submission_i: capacity = MinReviewsPerSubmission
- *   - Submission_i -> Reviewer_j: capacity = 1 (if domains match)
- *   - Reviewer_j -> Sink: capacity = MaxReviewsPerReviewer
- *
- * @complexity O(S * R) for the matching loop, O(V) for vertex creation.
- */
 void AssignmentSolver::buildFlowNetwork() {
     int S = static_cast<int>(submissions_.size());
     int R = static_cast<int>(reviewers_.size());
@@ -126,16 +97,6 @@ void AssignmentSolver::buildFlowNetwork() {
     }
 }
 
-/**
- * @brief Extracts review assignments from edges with positive flow.
- *
- * Iterates over all submission nodes' outgoing edges to reviewer nodes.
- * An edge with flow >= 1 indicates an assignment.
- * Results are sorted by (submissionId, reviewerId).
- *
- * @return Sorted vector of assignments.
- * @complexity O(S * R + A * log(A)) where A is the number of assignments.
- */
 std::vector<Assignment> AssignmentSolver::extractAssignments() {
     std::vector<Assignment> assignments;
 
@@ -146,14 +107,12 @@ std::vector<Assignment> AssignmentSolver::extractAssignments() {
         if (subVertex == nullptr) continue;
 
         for (auto edge : subVertex->getAdj()) {
-            // Only consider forward edges to reviewer nodes (capacity > 0, flow > 0)
             if (edge->getWeight() > 0 && edge->getFlow() > 0) {
                 int destNode = edge->getDest()->getInfo();
                 auto it = matchDomains_.find({submissionNodes_[i], destNode});
                 if (it != matchDomains_.end()) {
                     Assignment a;
                     a.submissionId = submissions_[i].id;
-                    // Find reviewer index from node ID
                     int revIdx = destNode - S - 1;
                     if (revIdx >= 0 && revIdx < static_cast<int>(reviewers_.size())) {
                         a.reviewerId = reviewers_[revIdx].id;
@@ -165,7 +124,6 @@ std::vector<Assignment> AssignmentSolver::extractAssignments() {
         }
     }
 
-    // Sort by submissionId, then reviewerId
     std::sort(assignments.begin(), assignments.end(),
               [](const Assignment &a, const Assignment &b) {
                   if (a.submissionId != b.submissionId) return a.submissionId < b.submissionId;
@@ -175,16 +133,6 @@ std::vector<Assignment> AssignmentSolver::extractAssignments() {
     return assignments;
 }
 
-/**
- * @brief Computes which submissions did not receive enough reviews.
- *
- * For each submission, checks the actual flow from the source edge
- * and compares against MinReviewsPerSubmission.
- *
- * @param maxFlow Total flow achieved (unused, kept for interface consistency).
- * @return Sorted vector of MissingReview structs for under-reviewed submissions.
- * @complexity O(S * E_s) where E_s is average edges per submission node.
- */
 std::vector<MissingReview> AssignmentSolver::computeMissingReviews(double /*maxFlow*/) {
     std::vector<MissingReview> missing;
     int S = static_cast<int>(submissions_.size());
@@ -193,7 +141,6 @@ std::vector<MissingReview> AssignmentSolver::computeMissingReviews(double /*maxF
         auto subVertex = flowGraph_.findVertex(submissionNodes_[i]);
         if (subVertex == nullptr) continue;
 
-        // Count actual reviews assigned to this submission
         int reviewsGot = 0;
         for (auto edge : subVertex->getAdj()) {
             if (edge->getWeight() > 0 && edge->getFlow() > 0) {
@@ -214,7 +161,6 @@ std::vector<MissingReview> AssignmentSolver::computeMissingReviews(double /*maxF
         }
     }
 
-    // Sort by submissionId
     std::sort(missing.begin(), missing.end(),
               [](const MissingReview &a, const MissingReview &b) {
                   return a.submissionId < b.submissionId;
@@ -223,18 +169,6 @@ std::vector<MissingReview> AssignmentSolver::computeMissingReviews(double /*maxF
     return missing;
 }
 
-/**
- * @brief Risk analysis: identifies reviewers whose absence breaks feasibility.
- *
- * For each reviewer, temporarily disables them by setting their edge to
- * the sink to capacity 0. Then re-runs Edmonds-Karp. If the max-flow
- * drops below the required total, that reviewer is flagged as risky.
- *
- * Only runs when the base assignment is fully feasible.
- *
- * @return Sorted vector of risky reviewer IDs.
- * @complexity O(R * V * E^2) — one full Edmonds-Karp per reviewer.
- */
 std::vector<int> AssignmentSolver::performRiskAnalysis() {
     std::vector<int> riskyReviewers;
 
@@ -243,20 +177,6 @@ std::vector<int> AssignmentSolver::performRiskAnalysis() {
     double requiredFlow = static_cast<double>(S * params_.minReviewsPerSubmission);
 
     for (int j = 0; j < R; j++) {
-        auto revVertex = flowGraph_.findVertex(reviewerNodes_[j]);
-        if (revVertex == nullptr) continue;
-
-        // Find the forward edge from this reviewer to the sink
-        Edge<int>* sinkEdge = nullptr;
-        for (auto edge : revVertex->getAdj()) {
-            if (edge->getDest()->getInfo() == sinkNode_ && edge->getWeight() > 0) {
-                sinkEdge = edge;
-                break;
-            }
-        }
-
-        if (sinkEdge == nullptr) continue;
-
         // Rebuild network without this reviewer's capacity
         Graph<int> testGraph;
         testGraph.addVertex(sourceNode_);
@@ -264,13 +184,11 @@ std::vector<int> AssignmentSolver::performRiskAnalysis() {
         for (int i = 0; i < S; i++) testGraph.addVertex(submissionNodes_[i]);
         for (int k = 0; k < R; k++) testGraph.addVertex(reviewerNodes_[k]);
 
-        // Re-add source->submission edges
         for (int i = 0; i < S; i++) {
             testGraph.addFlowEdge(sourceNode_, submissionNodes_[i],
                                   params_.minReviewsPerSubmission);
         }
 
-        // Re-add submission->reviewer edges
         int effectiveMode = control_.generateAssignments;
         if (effectiveMode == 0) effectiveMode = 1;
 
@@ -283,7 +201,6 @@ std::vector<int> AssignmentSolver::performRiskAnalysis() {
             }
         }
 
-        // Re-add reviewer->sink edges (with reviewer j having 0 capacity)
         for (int k = 0; k < R; k++) {
             double cap = (k == j) ? 0.0 : static_cast<double>(params_.maxReviewsPerReviewer);
             testGraph.addFlowEdge(reviewerNodes_[k], sinkNode_, cap);
@@ -300,40 +217,27 @@ std::vector<int> AssignmentSolver::performRiskAnalysis() {
     return riskyReviewers;
 }
 
-/**
- * @brief Main solve method: builds network, runs max-flow, extracts results.
- *
- * @return Complete AssignmentResult with assignments, missing reviews, and risk analysis.
- * @complexity O(V * E^2) for base solve + O(R * V * E^2) if risk analysis is enabled.
- */
 AssignmentResult AssignmentSolver::solve() {
     AssignmentResult result;
     result.riskLevel = control_.riskAnalysis;
 
-    // Build the flow network
     buildFlowNetwork();
 
-    // Run Edmonds-Karp max-flow
     double maxFlow = flowGraph_.edmondsKarp(sourceNode_, sinkNode_);
 
-    // Extract assignments
     result.assignments = extractAssignments();
     result.totalAssignments = static_cast<int>(result.assignments.size());
 
-    // Compute required flow
     double requiredFlow = static_cast<double>(
         static_cast<int>(submissions_.size()) * params_.minReviewsPerSubmission);
     result.feasible = (maxFlow >= requiredFlow);
 
-    // Compute missing reviews (if any)
     result.missingReviews = computeMissingReviews(maxFlow);
 
-    // Perform risk analysis if requested
     if (control_.riskAnalysis >= 1) {
         if (result.feasible) {
             result.riskyReviewers = performRiskAnalysis();
         }
-        // If not feasible, risk analysis returns empty list
     }
 
     return result;

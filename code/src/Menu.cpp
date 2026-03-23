@@ -6,15 +6,8 @@
 #include <limits>
 #include <iomanip>
 
-/**
- * @brief Constructs the menu with no data loaded.
- */
 Menu::Menu() : dataLoaded_(false), resultAvailable_(false) {}
 
-/**
- * @brief Checks if data has been loaded.
- * @return True if a dataset is currently loaded.
- */
 bool Menu::ensureDataLoaded() {
     if (!dataLoaded_) {
         std::cout << "No dataset loaded. Please load a dataset first (option 1)." << std::endl;
@@ -23,42 +16,34 @@ bool Menu::ensureDataLoaded() {
     return true;
 }
 
-/**
- * @brief Displays the main menu with all available options.
- */
 void Menu::displayMenu() {
-    std::cout << "\n╔══════════════════════════════════════════════════════╗" << std::endl;
-    std::cout << "║     Scientific Conference Organization Tool         ║" << std::endl;
-    std::cout << "╠══════════════════════════════════════════════════════╣" << std::endl;
+    std::cout << "\n======================================================" << std::endl;
+    std::cout << "     Scientific Conference Organization Tool           " << std::endl;
+    std::cout << "======================================================" << std::endl;
 
     if (dataLoaded_) {
-        std::cout << "║  File: " << std::left << std::setw(44) << currentFile_ << " ║" << std::endl;
-        std::cout << "║  Submissions: " << std::left << std::setw(5) << submissions_.size()
-                  << "  Reviewers: " << std::left << std::setw(22) << reviewers_.size() << " ║" << std::endl;
-        std::cout << "╠══════════════════════════════════════════════════════╣" << std::endl;
+        std::cout << "  File: " << currentFile_ << std::endl;
+        std::cout << "  Submissions: " << submissions_.size()
+                  << "  Reviewers: " << reviewers_.size() << std::endl;
+        std::cout << "------------------------------------------------------" << std::endl;
     }
 
-    std::cout << "║  1. Load Dataset                                    ║" << std::endl;
-    std::cout << "║  2. View Submissions                                ║" << std::endl;
-    std::cout << "║  3. View Reviewers                                  ║" << std::endl;
-    std::cout << "║  4. View Parameters                                 ║" << std::endl;
-    std::cout << "║  5. View Control Settings                           ║" << std::endl;
-    std::cout << "║  6. Run Assignment Solver                           ║" << std::endl;
-    std::cout << "║  7. Change Assignment Mode (0-3)                    ║" << std::endl;
-    std::cout << "║  8. Change Risk Analysis Level                      ║" << std::endl;
-    std::cout << "║  9. Change Min Reviews Per Submission               ║" << std::endl;
-    std::cout << "║ 10. Change Max Reviews Per Reviewer                 ║" << std::endl;
-    std::cout << "║ 11. Export Results to File                          ║" << std::endl;
-    std::cout << "║  0. Exit                                            ║" << std::endl;
-    std::cout << "╚══════════════════════════════════════════════════════╝" << std::endl;
+    std::cout << "  1. Load Dataset" << std::endl;
+    std::cout << "  2. View Submissions" << std::endl;
+    std::cout << "  3. View Reviewers" << std::endl;
+    std::cout << "  4. View Parameters" << std::endl;
+    std::cout << "  5. View Control Settings" << std::endl;
+    std::cout << "  6. Run Assignment Solver" << std::endl;
+    std::cout << "  7. Change Assignment Mode (0-3)" << std::endl;
+    std::cout << "  8. Change Risk Analysis Level" << std::endl;
+    std::cout << "  9. Change Min Reviews Per Submission" << std::endl;
+    std::cout << " 10. Change Max Reviews Per Reviewer" << std::endl;
+    std::cout << " 11. Export Results to File" << std::endl;
+    std::cout << "  0. Exit" << std::endl;
+    std::cout << "======================================================" << std::endl;
     std::cout << "Select option: ";
 }
 
-/**
- * @brief Main menu loop.
- *
- * Continuously displays menu and processes user choices until exit (0).
- */
 void Menu::run() {
     int choice = -1;
 
@@ -93,15 +78,11 @@ void Menu::run() {
     }
 }
 
-/**
- * @brief Loads and parses a CSV dataset file.
- */
 void Menu::loadDataset() {
     std::cout << "Enter dataset file path: ";
     std::string filename;
     std::getline(std::cin, filename);
 
-    // Clear previous data
     submissions_.clear();
     reviewers_.clear();
     params_ = Parameters();
@@ -123,9 +104,6 @@ void Menu::loadDataset() {
     }
 }
 
-/**
- * @brief Shows all submissions in a formatted table.
- */
 void Menu::showSubmissions() {
     if (!ensureDataLoaded()) return;
 
@@ -152,9 +130,6 @@ void Menu::showSubmissions() {
     }
 }
 
-/**
- * @brief Shows all reviewers in a formatted table.
- */
 void Menu::showReviewers() {
     if (!ensureDataLoaded()) return;
 
@@ -179,9 +154,6 @@ void Menu::showReviewers() {
     }
 }
 
-/**
- * @brief Shows current parameter settings.
- */
 void Menu::showParameters() {
     if (!ensureDataLoaded()) return;
 
@@ -189,14 +161,11 @@ void Menu::showParameters() {
     std::cout << "  MinReviewsPerSubmission:    " << params_.minReviewsPerSubmission << std::endl;
     std::cout << "  MaxReviewsPerReviewer:      " << params_.maxReviewsPerReviewer << std::endl;
     std::cout << "  PrimaryReviewerExpertise:   " << params_.primaryReviewerExpertise << std::endl;
-    std::cout << "  SecondaryReviewerExpertise:  " << params_.secondaryReviewerExpertise << std::endl;
+    std::cout << "  SecondaryReviewerExpertise: " << params_.secondaryReviewerExpertise << std::endl;
     std::cout << "  PrimarySubmissionDomain:    " << params_.primarySubmissionDomain << std::endl;
-    std::cout << "  SecondarySubmissionDomain:   " << params_.secondarySubmissionDomain << std::endl;
+    std::cout << "  SecondarySubmissionDomain:  " << params_.secondarySubmissionDomain << std::endl;
 }
 
-/**
- * @brief Shows current control settings.
- */
 void Menu::showControl() {
     if (!ensureDataLoaded()) return;
 
@@ -217,9 +186,6 @@ void Menu::showControl() {
     std::cout << "  OutputFileName:      " << control_.outputFileName << std::endl;
 }
 
-/**
- * @brief Runs the assignment solver and displays results.
- */
 void Menu::runAssignment() {
     if (!ensureDataLoaded()) return;
 
@@ -233,23 +199,15 @@ void Menu::runAssignment() {
     lastResult_ = solver.solve();
     resultAvailable_ = true;
 
-    // Display results (mode 0 suppresses assignment output)
     if (control_.generateAssignments != 0) {
         OutputWriter::printToConsole(lastResult_, control_);
     } else {
         std::cout << "\nAssignment computed (mode 0 - not reported)." << std::endl;
         std::cout << "Total assignments: " << lastResult_.totalAssignments << std::endl;
-        if (lastResult_.feasible) {
-            std::cout << "Status: FEASIBLE" << std::endl;
-        } else {
-            std::cout << "Status: INFEASIBLE" << std::endl;
-        }
+        std::cout << "Status: " << (lastResult_.feasible ? "FEASIBLE" : "INFEASIBLE") << std::endl;
     }
 }
 
-/**
- * @brief Changes the GenerateAssignments mode.
- */
 void Menu::changeAssignmentMode() {
     if (!ensureDataLoaded()) return;
 
@@ -271,9 +229,6 @@ void Menu::changeAssignmentMode() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-/**
- * @brief Changes the RiskAnalysis level.
- */
 void Menu::changeRiskAnalysis() {
     if (!ensureDataLoaded()) return;
 
@@ -294,9 +249,6 @@ void Menu::changeRiskAnalysis() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-/**
- * @brief Changes MinReviewsPerSubmission.
- */
 void Menu::changeMinReviews() {
     if (!ensureDataLoaded()) return;
 
@@ -314,9 +266,6 @@ void Menu::changeMinReviews() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-/**
- * @brief Changes MaxReviewsPerReviewer.
- */
 void Menu::changeMaxReviews() {
     if (!ensureDataLoaded()) return;
 
@@ -334,9 +283,6 @@ void Menu::changeMaxReviews() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-/**
- * @brief Exports the last result to a file.
- */
 void Menu::exportResults() {
     if (!ensureDataLoaded()) return;
     if (!resultAvailable_) {

@@ -3,23 +3,8 @@
 #include <fstream>
 #include <iostream>
 #include <algorithm>
-#include <map>
 #include <vector>
 
-/**
- * @brief Writes assignment results to an output stream.
- *
- * Output sections (in order):
- *   1. Assignment by submission: #SubmissionId,ReviewerId,Match
- *   2. Assignment by reviewer:  #ReviewerId,SubmissionId,Match
- *   3. Total count:             #Total: N
- *   4. Missing reviews (if any): #SubmissionId,Domain,MissingReviews
- *   5. Risk analysis (if enabled): #Risk Analysis: M
- *
- * All listings are sorted by their primary key then secondary key.
- *
- * @complexity O(A * log(A)) where A = number of assignments.
- */
 void OutputWriter::writeToStream(std::ostream &out,
                                   const AssignmentResult &result,
                                   const Control &control) {
@@ -30,7 +15,6 @@ void OutputWriter::writeToStream(std::ostream &out,
     }
 
     // Section 2: Assignments by Reviewer (dual view)
-    // Build reviewer -> [(submissionId, matchDomain)] map
     struct RevAssignment {
         int reviewerId;
         int submissionId;
@@ -42,7 +26,6 @@ void OutputWriter::writeToStream(std::ostream &out,
         revAssignments.push_back({a.reviewerId, a.submissionId, a.matchDomain});
     }
 
-    // Sort by reviewerId, then submissionId
     std::sort(revAssignments.begin(), revAssignments.end(),
               [](const RevAssignment &a, const RevAssignment &b) {
                   if (a.reviewerId != b.reviewerId) return a.reviewerId < b.reviewerId;
@@ -57,7 +40,7 @@ void OutputWriter::writeToStream(std::ostream &out,
     // Section 3: Total
     out << "#Total: " << result.totalAssignments << std::endl;
 
-    // Section 4: Missing Reviews (only if there are any)
+    // Section 4: Missing Reviews
     if (!result.missingReviews.empty()) {
         out << "#SubmissionId,Domain,MissingReviews" << std::endl;
         for (const auto &mr : result.missingReviews) {
@@ -65,7 +48,7 @@ void OutputWriter::writeToStream(std::ostream &out,
         }
     }
 
-    // Section 5: Risk Analysis (only if requested)
+    // Section 5: Risk Analysis
     if (control.riskAnalysis >= 1) {
         out << "#Risk Analysis: " << control.riskAnalysis << std::endl;
         if (!result.riskyReviewers.empty()) {
@@ -80,10 +63,6 @@ void OutputWriter::writeToStream(std::ostream &out,
     }
 }
 
-/**
- * @brief Writes assignment results to a file.
- * @complexity O(A * log(A)).
- */
 bool OutputWriter::writeToFile(const std::string &filename,
                                 const AssignmentResult &result,
                                 const Control &control) {
@@ -98,10 +77,6 @@ bool OutputWriter::writeToFile(const std::string &filename,
     return true;
 }
 
-/**
- * @brief Prints results to console with additional formatting.
- * @complexity O(A * log(A)).
- */
 void OutputWriter::printToConsole(const AssignmentResult &result,
                                    const Control &control) {
     std::cout << "\n========== Assignment Results ==========" << std::endl;
