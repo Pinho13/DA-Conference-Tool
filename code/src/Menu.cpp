@@ -1,5 +1,6 @@
 #include "menu/Menu.h"
 #include "parser/CSVParser.h"
+#include "parser/InputValidator.h"
 #include "output/OutputWriter.h"
 
 #include <iostream>
@@ -90,18 +91,26 @@ void Menu::loadDataset() {
     resultAvailable_ = false;
 
     CSVParser parser;
-    if (parser.parseFile(filename, submissions_, reviewers_, params_, control_)) {
-        dataLoaded_ = true;
-        currentFile_ = filename;
-        std::cout << "Dataset loaded successfully!" << std::endl;
-        std::cout << "  Submissions: " << submissions_.size() << std::endl;
-        std::cout << "  Reviewers:   " << reviewers_.size() << std::endl;
-        std::cout << "  Mode:        " << control_.generateAssignments << std::endl;
-        std::cout << "  Risk Level:  " << control_.riskAnalysis << std::endl;
-    } else {
+    if (!parser.parseFile(filename, submissions_, reviewers_, params_, control_)) {
         dataLoaded_ = false;
         std::cout << "Failed to load dataset. Check file path and format." << std::endl;
+        return;
     }
+
+    InputValidator validator;
+    if (!validator.validate(submissions_, reviewers_, params_, control_)) {
+        validator.printErrors();
+        dataLoaded_ = false;
+        return;
+    }
+
+    dataLoaded_ = true;
+    currentFile_ = filename;
+    std::cout << "Dataset loaded successfully!" << std::endl;
+    std::cout << "  Submissions: " << submissions_.size() << std::endl;
+    std::cout << "  Reviewers:   " << reviewers_.size() << std::endl;
+    std::cout << "  Mode:        " << control_.generateAssignments << std::endl;
+    std::cout << "  Risk Level:  " << control_.riskAnalysis << std::endl;
 }
 
 void Menu::showSubmissions() {

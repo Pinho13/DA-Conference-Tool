@@ -15,6 +15,7 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 set(SOURCES
     src/main.cpp
     src/CSVParser.cpp
+    src/InputValidator.cpp
     src/AssignmentSolver.cpp
     src/OutputWriter.cpp
     src/Menu.cpp

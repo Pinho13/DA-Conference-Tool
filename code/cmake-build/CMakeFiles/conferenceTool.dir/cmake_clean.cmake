@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o.d"
   "CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.o"
   "CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.o.d"
+  "CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o"
+  "CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o.d"
   "CMakeFiles/conferenceTool.dir/src/Menu.cpp.o"
   "CMakeFiles/conferenceTool.dir/src/Menu.cpp.o.d"
   "CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o"

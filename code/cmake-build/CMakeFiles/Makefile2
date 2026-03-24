@@ -85,12 +85,12 @@ clean: CMakeFiles/conferenceTool.dir/clean
 CMakeFiles/conferenceTool.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target conferenceTool"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target conferenceTool"
 .PHONY : CMakeFiles/conferenceTool.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/conferenceTool.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/conferenceTool.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles 0
 .PHONY : CMakeFiles/conferenceTool.dir/rule
@@ -102,7 +102,7 @@ conferenceTool: CMakeFiles/conferenceTool.dir/rule
 # codegen rule for target.
 CMakeFiles/conferenceTool.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target conferenceTool"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target conferenceTool"
 .PHONY : CMakeFiles/conferenceTool.dir/codegen
 
 # clean rule for target.

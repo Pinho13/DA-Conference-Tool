@@ -162,36 +162,5 @@ bool CSVParser::parseFile(const std::string &filename, std::vector<Submission> &
     }
 
     file.close();
-
-    // Validate: check for duplicate submission IDs
-    for (size_t i = 0; i < submissions.size(); i++) {
-        for (size_t j = i + 1; j < submissions.size(); j++) {
-            if (submissions[i].id == submissions[j].id) {
-                std::cerr << "Error: Duplicate submission ID " << submissions[i].id << std::endl;
-                return false;
-            }
-        }
-    }
-
-    // Validate: check for duplicate reviewer IDs
-    for (size_t i = 0; i < reviewers.size(); i++) {
-        for (size_t j = i + 1; j < reviewers.size(); j++) {
-            if (reviewers[i].id == reviewers[j].id) {
-                std::cerr << "Error: Duplicate reviewer ID " << reviewers[i].id << std::endl;
-                return false;
-            }
-        }
-    }
-
-    // Validate: check parameter values
-    if (params.minReviewsPerSubmission <= 0) {
-        std::cerr << "Error: MinReviewsPerSubmission must be positive." << std::endl;
-        return false;
-    }
-    if (params.maxReviewsPerReviewer <= 0) {
-        std::cerr << "Error: MaxReviewsPerReviewer must be positive." << std::endl;
-        return false;
-    }
-
     return true;
 }

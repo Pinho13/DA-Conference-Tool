@@ -100,10 +100,24 @@ CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/CSVParser.cpp -o CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.s
 
+CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o: CMakeFiles/conferenceTool.dir/flags.make
+CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o: /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/InputValidator.cpp
+CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o: CMakeFiles/conferenceTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o -MF CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o.d -o CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o -c /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/InputValidator.cpp
+
+CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/InputValidator.cpp > CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.i
+
+CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/InputValidator.cpp -o CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.s
+
 CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o: CMakeFiles/conferenceTool.dir/flags.make
 CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o: /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/AssignmentSolver.cpp
 CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o: CMakeFiles/conferenceTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o -MF CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o.d -o CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o -c /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/AssignmentSolver.cpp
 
 CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.i: cmake_force
@@ -117,7 +131,7 @@ CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.s: cmake_force
 CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o: CMakeFiles/conferenceTool.dir/flags.make
 CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o: /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/OutputWriter.cpp
 CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o: CMakeFiles/conferenceTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o -MF CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o.d -o CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o -c /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/OutputWriter.cpp
 
 CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.i: cmake_force
@@ -131,7 +145,7 @@ CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.s: cmake_force
 CMakeFiles/conferenceTool.dir/src/Menu.cpp.o: CMakeFiles/conferenceTool.dir/flags.make
 CMakeFiles/conferenceTool.dir/src/Menu.cpp.o: /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/Menu.cpp
 CMakeFiles/conferenceTool.dir/src/Menu.cpp.o: CMakeFiles/conferenceTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/conferenceTool.dir/src/Menu.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/conferenceTool.dir/src/Menu.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/conferenceTool.dir/src/Menu.cpp.o -MF CMakeFiles/conferenceTool.dir/src/Menu.cpp.o.d -o CMakeFiles/conferenceTool.dir/src/Menu.cpp.o -c /Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/src/Menu.cpp
 
 CMakeFiles/conferenceTool.dir/src/Menu.cpp.i: cmake_force
@@ -146,6 +160,7 @@ CMakeFiles/conferenceTool.dir/src/Menu.cpp.s: cmake_force
 conferenceTool_OBJECTS = \
 "CMakeFiles/conferenceTool.dir/src/main.cpp.o" \
 "CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.o" \
+"CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o" \
 "CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o" \
 "CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o" \
 "CMakeFiles/conferenceTool.dir/src/Menu.cpp.o"
@@ -155,12 +170,13 @@ conferenceTool_EXTERNAL_OBJECTS =
 
 conferenceTool: CMakeFiles/conferenceTool.dir/src/main.cpp.o
 conferenceTool: CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.o
+conferenceTool: CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o
 conferenceTool: CMakeFiles/conferenceTool.dir/src/AssignmentSolver.cpp.o
 conferenceTool: CMakeFiles/conferenceTool.dir/src/OutputWriter.cpp.o
 conferenceTool: CMakeFiles/conferenceTool.dir/src/Menu.cpp.o
 conferenceTool: CMakeFiles/conferenceTool.dir/build.make
 conferenceTool: CMakeFiles/conferenceTool.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable conferenceTool"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/tomas_teixeira/Documents/LEIC/2A2S/DA/DA-Conference-Tool/code/cmake-build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable conferenceTool"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/conferenceTool.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

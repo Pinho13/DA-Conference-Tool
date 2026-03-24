@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 #include "parser/CSVParser.h"
+#include "parser/InputValidator.h"
 #include "models/ConferenceData.h"
 #include "solver/AssignmentSolver.h"
 #include "output/OutputWriter.h"
@@ -43,6 +44,13 @@ int runBatchMode(const std::string &inputFile, const std::string &outputFile) {
     CSVParser parser;
     if (!parser.parseFile(inputFile, submissions, reviewers, params, control)) {
         std::cerr << "Error: Failed to parse input file '" << inputFile << "'." << std::endl;
+        return 1;
+    }
+
+    // Validate parsed data
+    InputValidator validator;
+    if (!validator.validate(submissions, reviewers, params, control)) {
+        validator.printErrors();
         return 1;
     }
 

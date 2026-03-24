@@ -177,6 +177,30 @@ src/CSVParser.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/src/CSVParser.cpp.s
 .PHONY : src/CSVParser.cpp.s
 
+src/InputValidator.o: src/InputValidator.cpp.o
+.PHONY : src/InputValidator.o
+
+# target to build an object file
+src/InputValidator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.o
+.PHONY : src/InputValidator.cpp.o
+
+src/InputValidator.i: src/InputValidator.cpp.i
+.PHONY : src/InputValidator.i
+
+# target to preprocess a source file
+src/InputValidator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.i
+.PHONY : src/InputValidator.cpp.i
+
+src/InputValidator.s: src/InputValidator.cpp.s
+.PHONY : src/InputValidator.s
+
+# target to generate assembly for a file
+src/InputValidator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/conferenceTool.dir/build.make CMakeFiles/conferenceTool.dir/src/InputValidator.cpp.s
+.PHONY : src/InputValidator.cpp.s
+
 src/Menu.o: src/Menu.cpp.o
 .PHONY : src/Menu.o
 
@@ -264,6 +288,9 @@ help:
 	@echo "... src/CSVParser.o"
 	@echo "... src/CSVParser.i"
 	@echo "... src/CSVParser.s"
+	@echo "... src/InputValidator.o"
+	@echo "... src/InputValidator.i"
+	@echo "... src/InputValidator.s"
 	@echo "... src/Menu.o"
 	@echo "... src/Menu.i"
 	@echo "... src/Menu.s"
