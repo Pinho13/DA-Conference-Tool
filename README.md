@@ -8,6 +8,27 @@ A command-line tool that assigns paper submissions to reviewers for scientific c
 ![Course](https://img.shields.io/badge/Course-DA-1E90FF?style=for-the-badge&labelColor=21262d)
 ![Semester](https://img.shields.io/badge/Semester-2025%2F26-1E90FF?style=for-the-badge&labelColor=21262d)
 
+## Demo
+
+Loading a dataset, browsing submissions and reviewers, and running the max-flow assignment:
+
+![Loading a dataset and running the assignment](docs/media/ct-assign.gif)
+
+Validating a file with errors, then running every dataset at once:
+
+![Checking file errors and running all datasets](docs/media/ct-validate.gif)
+
+<table>
+  <tr>
+    <td><img src="docs/media/ct-parameters.png" alt="Parameters and control settings"></td>
+    <td><img src="docs/media/ct-all-datasets.png" alt="Results for all datasets"></td>
+  </tr>
+  <tr>
+    <td align="center">Parameters and control settings</td>
+    <td align="center">Summary of all 14 datasets</td>
+  </tr>
+</table>
+
 ## Build & Run
 
 **Requirements:** C++17 compiler, CMake 3.17+
